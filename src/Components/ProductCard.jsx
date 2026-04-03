@@ -6,7 +6,7 @@ import { setCartProducts } from "../ProductSlice";
 const ProductCard = ({ productData }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  if (!productData) return null;
+  if (!productData || !productData.id) return null;
   const {
     id,
     title,
