@@ -7,7 +7,7 @@ const ProductGrid = () => {
   const dispatch = useDispatch();
   const screenProducts = useSelector((state) => state.product.screenProducts);
   async function getData() {
-    if (screenProducts.length > 0) return;
+    if (screenProducts && screenProducts.length > 0) return;
     let apiData = await fetch(`https://dummyjson.com/products`);
     let jsonData = await apiData.json();
     dispatch(setScreenProducts(jsonData.products));
